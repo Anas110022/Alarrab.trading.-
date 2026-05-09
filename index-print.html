@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العراب المميزة للتجارة — UI Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C8860A;
+    --gold-light: #E8A820;
+    --dark: #0A0A0A;
+    --dark2: #111111;
+    --dark3: #1A1A1A;
+    --text: #F0EDE8;
+    --text-muted: rgba(240,237,232,0.55);
+    --border: rgba(200,134,10,0.2);
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family:'Cairo',sans-serif;
+    background:var(--dark);
+    color:var(--text);
+    overflow-x:hidden;
+  }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; right:0; left:0; z-index:200;
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0.8rem 3rem;
+    background:rgba(10,10,10,0.95);
+    backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-logo { display:flex; align-items:center; gap:0.8rem; }
+  .nav-logo-circle {
+    width:52px; height:52px; border-radius:50%;
+    background:#000;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0; overflow:hidden;
+  }
+  .nav-logo-circle img {
+    width:100%; height:100%; object-fit:cover; border-radius:50%;
+  }
+  .nav-brand {
+    font-family:'Tajawal',sans-serif;
+    font-size:1.15rem; font-weight:900;
+    background:linear-gradient(90deg,var(--gold-light),var(--gold));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    line-height:1.2;
+  }
+  .nav-brand small {
+    display:block; font-size:0.7rem; font-weight:500;
+    -webkit-text-fill-color:rgba(200,134,10,0.7);
+  }
+  .nav-links { display:flex; gap:1.8rem; list-style:none; }
+  .nav-links a {
+    color:var(--text-muted); text-decoration:none;
+    font-size:0.9rem; font-weight:600; transition:color 0.2s;
+  }
+  .nav-links a:hover { color:var(--gold-light); }
+
+  /* HERO */
+  .hero {
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    text-align:center; padding:8rem 2rem 4rem;
+    position:relative; overflow:hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background:
+      radial-gradient(ellipse at 20% 50%, rgba(200,134,10,0.12) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 30%, rgba(200,134,10,0.07) 0%, transparent 55%);
+  }
+  .hero-badge {
+    display:inline-flex; align-items:center; gap:0.5rem;
+    background:linear-gradient(135deg,rgba(200,134,10,0.15),rgba(200,134,10,0.05));
+    border:1px solid var(--border); padding:0.5rem 1.4rem; border-radius:50px;
+    font-size:0.8rem; font-weight:700; color:var(--gold-light);
+    letter-spacing:2px; margin-bottom:2rem;
+    animation:fadeDown 0.6s ease both;
+  }
+  .hero h1 {
+    font-family:'Tajawal',sans-serif;
+    font-size:clamp(2.5rem,7vw,5.5rem);
+    font-weight:900; line-height:1.1; margin-bottom:1.5rem;
+    animation:fadeDown 0.7s ease 0.1s both;
+    position:relative;
+  }
+  .hero h1 .gold {
+    background:linear-gradient(90deg,var(--gold-light),var(--gold),var(--gold-light));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+    background-size:200%; animation:shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { 0%{background-position:0%} 100%{background-position:200%} }
+  .hero p {
+    font-size:1.1rem; color:var(--text-muted); max-width:500px;
+    margin:0 auto 2.5rem; line-height:1.9;
+    animation:fadeDown 0.8s ease 0.2s both; position:relative;
+  }
+  .hero-cta {
+    display:flex; gap:1rem; flex-wrap:wrap; justify-content:center;
+    animation:fadeDown 0.9s ease 0.3s both; position:relative;
+  }
+  .btn-gold {
+    background:linear-gradient(135deg,var(--gold-light),var(--gold));
+    color:var(--dark); border:none; padding:0.9rem 2.5rem; border-radius:50px;
+    font-family:'Cairo',sans-serif; font-size:0.95rem; font-weight:800;
+    cursor:pointer; transition:transform 0.2s,box-shadow 0.2s;
+    box-shadow:0 4px 20px rgba(200,134,10,0.35); text-decoration:none;
+    display:inline-block;
+  }
+  .btn-gold:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(200,134,10,0.5); }
+  .btn-outline {
+    background:transparent; color:var(--gold-light);
+    border:1.5px solid var(--gold); padding:0.9rem 2.5rem; border-radius:50px;
+    font-family:'Cairo',sans-serif; font-size:0.95rem; font-weight:700;
+    cursor:pointer; transition:all 0.2s; text-decoration:none; display:inline-block;
+  }
+  .btn-outline:hover { background:var(--gold); color:var(--dark); transform:translateY(-3px); }
+
+  /* STATS */
+  .stats {
+    display:flex; justify-content:center; gap:0; flex-wrap:wrap;
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    background:var(--dark2);
+  }
+  .stat {
+    flex:1; min-width:140px; text-align:center;
+    padding:2rem 1rem; border-left:1px solid var(--border);
+    transition:background 0.3s;
+  }
+  .stat:last-child { border-left:none; }
+  .stat:hover { background:rgba(200,134,10,0.05); }
+  .stat-n {
+    font-family:'Tajawal',sans-serif; font-size:2.2rem; font-weight:900;
+    color:var(--gold-light);
+  }
+  .stat-l { font-size:0.8rem; color:var(--text-muted); margin-top:0.3rem; font-weight:600; }
+
+  /* ABOUT */
+  .about-section {
+    padding:5rem 2rem;
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    background:var(--dark2);
+  }
+  .about-inner {
+    max-width:1100px; margin:0 auto;
+    display:flex; gap:4rem; align-items:flex-start; flex-wrap:wrap;
+  }
+  .about-text { flex:1; min-width:280px; }
+  .about-ar {
+    font-size:1.05rem; line-height:2; color:var(--text-muted);
+    margin-bottom:1.2rem; border-right:3px solid var(--gold);
+    padding-right:1.2rem;
+  }
+  .about-en {
+    font-size:0.9rem; line-height:1.9; color:rgba(240,237,232,0.4);
+    font-style:italic;
+  }
+  .about-pillars {
+    display:grid; grid-template-columns:1fr 1fr; gap:1rem; min-width:220px;
+  }
+  .pillar {
+    background:rgba(200,134,10,0.06); border:1px solid var(--border);
+    border-radius:16px; padding:1.2rem 1rem;
+    text-align:center; transition:all 0.3s;
+  }
+  .pillar:hover {
+    background:rgba(200,134,10,0.12); border-color:var(--gold); transform:translateY(-3px);
+  }
+  .pillar-icon { font-size:1.8rem; margin-bottom:0.4rem; }
+  .pillar-label { font-size:0.85rem; font-weight:700; color:var(--gold-light); }
+
+  /* SECTION COMMON */
+  .section-header { text-align:center; margin-bottom:3rem; }
+  .section-tag {
+    display:inline-block; font-size:0.75rem; font-weight:800; letter-spacing:3px;
+    color:var(--gold); text-transform:uppercase; margin-bottom:0.8rem;
+  }
+  .section-title {
+    font-family:'Tajawal',sans-serif; font-size:clamp(1.8rem,4vw,2.8rem); font-weight:900;
+  }
+  .section-title span {
+    background:linear-gradient(90deg,var(--gold-light),var(--gold));
+    -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  }
+
+  /* CATALOG */
+  .catalog { padding:5rem 1.5rem; max-width:1400px; margin:0 auto; }
+  .tabs-wrapper { overflow-x:auto; padding-bottom:0.5rem; margin-bottom:2.5rem; }
+  .tabs-wrapper::-webkit-scrollbar { height:4px; }
+  .tabs-wrapper::-webkit-scrollbar-thumb { background:var(--gold); border-radius:2px; }
+  .tabs { display:flex; gap:0.6rem; white-space:nowrap; min-width:max-content; padding:0 0.5rem; }
+  .tab-btn {
+    display:flex; flex-direction:column; align-items:center;
+    background:rgba(255,255,255,0.04); border:1.5px solid rgba(255,255,255,0.08);
+    color:var(--text-muted); padding:0.7rem 1.4rem; border-radius:14px;
+    font-family:'Cairo',sans-serif; font-size:0.9rem; font-weight:800;
+    cursor:pointer; transition:all 0.25s; line-height:1.2;
+  }
+  .tab-btn span { font-size:0.75rem; font-weight:600; opacity:0.7; margin-top:0.2rem; }
+  .tab-btn.active, .tab-btn:hover {
+    background:linear-gradient(135deg,rgba(200,134,10,0.18),rgba(200,134,10,0.06));
+    border-color:var(--accent,var(--gold)); color:var(--gold-light);
+    transform:translateY(-2px); box-shadow:0 4px 20px rgba(200,134,10,0.15);
+  }
+
+  .section-panel { display:none; }
+  .section-panel.active { display:block; animation:fadeUp 0.4s ease; }
+
+  .panel-header {
+    border-radius:20px; padding:1.8rem 2rem; margin-bottom:2rem;
+    border:1px solid var(--border);
+    display:flex; align-items:center; gap:1.5rem;
+  }
+  .panel-cat {
+    font-family:'Tajawal',sans-serif; font-size:2rem; font-weight:900; color:var(--gold-light);
+  }
+  .panel-size {
+    font-size:1.1rem; font-weight:700; color:var(--text-muted);
+    border-right:2px solid var(--border); padding-right:1.5rem;
+  }
+
+  .product-grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:1.5rem;
+  }
+  .product-card {
+    border-radius:16px; overflow:hidden;
+    border:1px solid rgba(255,255,255,0.07);
+    background:var(--dark2);
+    transition:transform 0.3s,box-shadow 0.3s,border-color 0.3s;
+    cursor:pointer; animation:fadeUp 0.5s ease both;
+  }
+  .product-card:hover {
+    transform:translateY(-6px);
+    box-shadow:0 16px 40px rgba(0,0,0,0.5);
+    border-color:rgba(200,134,10,0.35);
+  }
+  .card-img {
+    width:100%; aspect-ratio:4/3; overflow:hidden;
+    background:#0A0A0A;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .tile-mosaic {
+    display:grid; grid-template-columns:repeat(6,1fr);
+    grid-template-rows:repeat(4,1fr); gap:3px;
+    width:85%; height:75%;
+  }
+  .tile-mosaic div { border-radius:2px; transition:opacity 0.3s; }
+  .product-card:hover .tile-mosaic div { opacity:0.85; }
+  .card-body { padding:1rem 1.2rem 1.2rem; }
+  .card-cat { font-size:0.72rem; color:rgba(240,237,232,0.4); font-weight:600; margin-bottom:0.2rem; }
+  .card-name { font-family:'Tajawal',sans-serif; font-size:1rem; font-weight:900; color:var(--text); }
+  .card-size { font-size:0.72rem; color:var(--gold-light); font-weight:700; margin-top:0.3rem; line-height:1.4; }
+
+  /* PARTNERSHIP */
+  .partnership-section {
+    padding:5rem 2rem;
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    background:var(--dark);
+    position:relative; overflow:hidden;
+  }
+  .partnership-section::before {
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(ellipse at 50% 0%, rgba(200,134,10,0.08) 0%, transparent 60%);
+    pointer-events:none;
+  }
+  .partnership-inner {
+    max-width:1200px; margin:0 auto; position:relative;
+  }
+  .partnership-image {
+    width:100%; aspect-ratio:21/9; border-radius:24px; overflow:hidden;
+    margin-bottom:3rem;
+    border:1px solid var(--border);
+    box-shadow:0 24px 60px rgba(0,0,0,0.5);
+    cursor:pointer;
+    transition:transform 0.3s, box-shadow 0.3s;
+  }
+  .partnership-image:hover {
+    transform:translateY(-4px);
+    box-shadow:0 32px 80px rgba(200,134,10,0.2);
+  }
+  .partnership-image img {
+    width:100%; height:100%; object-fit:cover; display:block;
+  }
+  .partnership-grid {
+    display:grid; grid-template-columns:1fr 1fr; gap:3rem;
+  }
+  .partnership-block { line-height:1.95; }
+  .partnership-block.ar { font-size:1rem; color:var(--text-muted); }
+  .partnership-block.en { font-size:0.92rem; color:rgba(240,237,232,0.4); font-style:italic; direction:ltr; text-align:left; }
+  .partnership-block h3 {
+    font-family:'Tajawal',sans-serif; font-size:1.5rem; font-weight:900;
+    color:var(--gold-light); margin-bottom:1.2rem;
+    padding-bottom:0.6rem;
+    border-bottom:2px solid var(--border);
+  }
+  .partnership-block.en h3 { text-align:left; }
+  .partnership-block p { margin-bottom:1rem; }
+  .partnership-block.ar p { border-right:3px solid var(--gold); padding-right:1.2rem; }
+  .partnership-block.en p { border-left:3px solid rgba(200,134,10,0.4); padding-left:1.2rem; }
+
+  .partnership-stats {
+    display:grid; grid-template-columns:repeat(4,1fr); gap:1rem;
+    margin-top:3rem; padding-top:3rem;
+    border-top:1px solid var(--border);
+  }
+  .p-stat {
+    background:rgba(200,134,10,0.06); border:1px solid var(--border);
+    border-radius:16px; padding:1.5rem 1rem; text-align:center;
+    transition:all 0.3s;
+  }
+  .p-stat:hover {
+    background:rgba(200,134,10,0.12); border-color:var(--gold); transform:translateY(-3px);
+  }
+  .p-stat-n {
+    font-family:'Tajawal',sans-serif; font-size:1.6rem; font-weight:900;
+    color:var(--gold-light); line-height:1.1;
+  }
+  .p-stat-l {
+    font-size:0.78rem; color:var(--text-muted); margin-top:0.4rem; font-weight:600; line-height:1.5;
+  }
+
+  @media (max-width: 768px) {
+    .partnership-grid { grid-template-columns:1fr; gap:2rem; }
+    .partnership-stats { grid-template-columns:1fr 1fr; }
+  }
+
+  /* CLIENTS */
+  .clients-section {
+    padding:5rem 2rem;
+    border-top:1px solid var(--border); border-bottom:1px solid var(--border);
+    background:var(--dark2);
+    text-align:center;
+  }
+  .clients-inner { max-width:1200px; margin:0 auto; }
+  .clients-strip {
+    background:#fff;
+    border-radius:24px;
+    padding:2.5rem 2rem;
+    margin-top:2rem;
+    border:1px solid var(--border);
+    box-shadow:0 16px 50px rgba(0,0,0,0.4);
+    overflow:hidden;
+  }
+  .clients-strip img {
+    width:100%; height:auto; display:block;
+    max-height:140px; object-fit:contain;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    padding:5rem 2rem; text-align:center;
+    border-top:1px solid var(--border);
+    background:var(--dark2);
+  }
+  .contact-section h2 {
+    font-family:'Tajawal',sans-serif; font-size:2.5rem; font-weight:900; margin-bottom:1rem;
+  }
+  .contact-section p { color:var(--text-muted); font-size:1rem; margin-bottom:2.5rem; }
+  .contact-cards { display:flex; gap:1.2rem; justify-content:center; flex-wrap:wrap; }
+  .contact-card {
+    background:rgba(255,255,255,0.04); border:1px solid var(--border);
+    border-radius:20px; padding:1.5rem 2rem; cursor:pointer;
+    transition:all 0.3s; text-decoration:none; color:var(--text); display:block;
+  }
+  .contact-card:hover {
+    background:rgba(200,134,10,0.08); border-color:var(--gold); transform:translateY(-5px);
+  }
+  .ci { font-size:2rem; margin-bottom:0.5rem; }
+  .cl { font-size:0.75rem; color:var(--text-muted); }
+  .cv { font-size:1rem; font-weight:700; color:var(--gold-light); margin-top:0.2rem; }
+  .cv-sub { font-size:0.85rem; color:var(--text-muted); margin-top:0.15rem; }
+
+  footer {
+    text-align:center; padding:1.5rem; font-size:0.8rem; color:var(--text-muted);
+    border-top:1px solid var(--border);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity:0; transform:translateY(-16px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(20px); }
+    to   { opacity:1; transform:translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding:0.8rem 1.2rem; }
+    .nav-links { gap:1rem; }
+    .nav-links a { font-size:0.8rem; }
+    .about-inner { flex-direction:column; }
+  }
+
+  /* ───── PRINT ───── */
+  @page { size: A4; margin: 1cm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    html, body { background: #0A0A0A !important; }
+
+    /* Hide interactive chrome */
+    nav { display: none !important; }
+    .tabs-wrapper { display: none !important; }
+    #lightbox, #lb-backdrop, #lb-box { display: none !important; }
+    .card-overlay { display: none !important; }
+
+    /* Compact section spacing */
+    .hero { min-height: auto !important; padding: 4rem 2rem 2rem !important; page-break-after: always; }
+    .stats { page-break-after: always; }
+    .about-section, .partnership-section, .clients-section, .contact-section, .catalog {
+      page-break-inside: avoid;
+    }
+    .about-section, .partnership-section, .clients-section, .contact-section {
+      padding: 3rem 2rem !important;
+    }
+    .catalog { padding: 3rem 1.5rem !important; }
+
+    /* Show ALL catalog panels for print */
+    .section-panel { display: block !important; page-break-before: always; margin-bottom: 2rem; }
+    .section-panel.active { display: block !important; }
+    .panel-header { page-break-after: avoid; }
+    .product-grid { page-break-inside: avoid; }
+    .product-card { page-break-inside: avoid; break-inside: avoid; }
+
+    /* Disable animations & hover effects */
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+    .product-card, .pillar, .stat, .contact-card, .p-stat {
+      transform: none !important;
+    }
+
+    /* Ensure images print at full quality */
+    img { max-width: 100% !important; }
+    .partnership-image { box-shadow: none !important; }
+    .clients-strip { box-shadow: none !important; }
+
+    /* Larger gallery layout for print */
+    .product-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 1rem !important; }
+    .partnership-grid { grid-template-columns: 1fr 1fr !important; }
+    .partnership-stats { grid-template-columns: repeat(4, 1fr) !important; }
+
+    /* Avoid orphan headings */
+    h1, h2, h3, .section-header { page-break-after: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-circle"><img src="../../assets/logo.jpeg" alt="العراب لوغو"></div>
+    <div class="nav-brand">
+      العراب المميزة للتجارة
+      <small>للسيراميك والرخام</small>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#catalog">الكتالوج</a></li>
+    <li><a href="#partnership">الشراكة</a></li>
+    <li><a href="#clients">العملاء</a></li>
+    <li><a href="#contact">تواصل معنا</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <h1>وجهتك الأولى<br>لـ<span class="gold">السيراميك والبورسلان والرخام</span></h1>
+  <p>تشكيلة واسعة من السيراميك والبورسلان والرخام بأحجام متعددة — جدران، أحواش، وواجهات — بجودة عالية وأسعار تنافسية</p>
+  <div class="hero-cta">
+    <a href="#catalog" class="btn-gold">تصفح الكتالوج</a>
+    <a href="#contact" class="btn-outline">تواصل معنا</a>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-n">+200</div><div class="stat-l">تصميم متاح</div></div>
+  <div class="stat"><div class="stat-n">10</div><div class="stat-l">أحجام مختلفة</div></div>
+  <div class="stat"><div class="stat-n">4</div><div class="stat-l">فئات رئيسية</div></div>
+  <div class="stat"><div class="stat-n">+1000</div><div class="stat-l">عميل راضٍ</div></div>
+</div>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-text">
+      <div class="section-tag">من نحن</div>
+      <h2 class="section-title" style="text-align:right;margin-bottom:1.5rem;">
+        أكثر من <span>35 عاماً</span> من الخبرة
+      </h2>
+      <p class="about-ar">
+        تُمثل شركة العراب المميزة للتجارة، بخبرة تمتد لأكثر من 35 عاماً في السيراميك، عنواناً للجودة والثقة والتميز. رسّخنا مكانتنا عبر سنوات طويلة من تقديم منتجات عالية الاعتمادية وخدمة استثنائية — سابقاً تحت مسمى (شركة دار الركن التجارية)، واليوم اسمنا الجديد يعكس مسيرة التطور والنمو.
+      </p>
+      <p class="about-en">
+        With over 35 years of experience in ceramics, Alarrab Almomaiaza Trading Co. stands as a symbol of quality, trust, and excellence. Previously known as Dar Al Rokn Trading Company, we have built a strong reputation through decades of delivering reliable products and outstanding service.
+      </p>
+    </div>
+    <div class="about-pillars">
+      <div class="pillar"><div class="pillar-icon">🏆</div><div class="pillar-label">جودة عالية</div></div>
+      <div class="pillar"><div class="pillar-icon">🤝</div><div class="pillar-label">ثقة وموثوقية</div></div>
+      <div class="pillar"><div class="pillar-icon">⭐</div><div class="pillar-label">تميز وخبرة</div></div>
+      <div class="pillar"><div class="pillar-icon">😊</div><div class="pillar-label">رضا العملاء</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section class="catalog" id="catalog">
+  <div class="section-header">
+    <div class="section-tag">الكتالوج الكامل</div>
+    <h2 class="section-title">اختر <span>الحجم المناسب</span></h2>
+  </div>
+
+  <div class="tabs-wrapper">
+    <div class="tabs" id="tabsRow"></div>
+  </div>
+  <div id="panelsContainer"></div>
+</section>
+
+<!-- PARTNERSHIP -->
+<section class="partnership-section" id="partnership">
+  <div class="partnership-inner">
+    <div class="section-header">
+      <h2 class="section-title">اتفاقية الهيئة الملكية مع <span>مصنع وانغ كانغ</span></h2>
+    </div>
+
+    <div class="partnership-image" id="partnershipImg">
+      <img src="../../assets/partnership-wangkang.png" alt="اتفاقية الشراكة مع وانغ كانغ">
+    </div>
+
+    <div class="partnership-grid">
+      <div class="partnership-block ar">
+        <h3>شركة وانغ كانغ السعودية للسيراميك المحدودة</h3>
+        <p>تأسست في يوليو 2018، ومسجلة في مدينة ينبع — السعودية. وقد اعتبرتها لجنة التنمية والإصلاح الصينية المشروع الرئيسي للطاقة الصناعية بين الصين والسعودية.</p>
+        <p>تخطط الشركة لبناء مصنعين كبيرين حديثين للسيراميك؛ المرحلة الأولى في منطقة ينبع الصناعية السعودية، والمرحلة الثانية في مدينة طريف السعودية.</p>
+        <p>تتضمن المرحلة الأولى بناء أربعة خطوط إنتاج للسيراميك بإجمالي استثمارات يبلغ 100 مليون دولار أمريكي. وقد بدأ خطّان للإنتاج التجريبي في سبتمبر 2019، وعند اكتمال المصنع ستنتج الشركة 200,000 متر مربع يومياً من أنواع السيراميك المختلفة.</p>
+        <p>ستغطي مبيعات المنتجات السوق المحلية والدول العربية المحيطة. وفي المستقبل ستُنشئ الشركة مصنع فريت ومصنع تغليف الكرتون ومصنع القوالب وغيرها لإنشاء سلسلة صناعية متكاملة.</p>
+      </div>
+      <div class="partnership-block en">
+        <h3>Wang Kang Saudi Ceramics Co. Ltd.</h3>
+        <p>Established in July 2018 and registered in Yanbu, Saudi Arabia. The Chinese National Development and Reform Commission recognized the company as a key industrial energy project between China and Saudi Arabia.</p>
+        <p>The company plans to build two large modern ceramic factories. Phase one is located in Yanbu Industrial City, while phase two will be established in Turaif.</p>
+        <p>Phase one includes the construction of four ceramic production lines with a total investment of USD 100 million. Two production lines began trial operations in September 2019. Upon full completion, the factory will produce 200,000 square meters of various ceramic products daily.</p>
+        <p>The company's products will serve the local Saudi market and neighboring Arab countries. Future plans include a frit factory, carton packaging factory, mold factory, and other supporting facilities to create a complete ceramic manufacturing industrial chain.</p>
+      </div>
+    </div>
+
+    <div class="partnership-stats">
+      <div class="p-stat">
+        <div class="p-stat-n">2018</div>
+        <div class="p-stat-l">سنة التأسيس</div>
+      </div>
+      <div class="p-stat">
+        <div class="p-stat-n">$100M</div>
+        <div class="p-stat-l">إجمالي الاستثمار</div>
+      </div>
+      <div class="p-stat">
+        <div class="p-stat-n">200,000</div>
+        <div class="p-stat-l">م² إنتاج يومي</div>
+      </div>
+      <div class="p-stat">
+        <div class="p-stat-n">4</div>
+        <div class="p-stat-l">خطوط إنتاج</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="clients-section" id="clients">
+  <div class="clients-inner">
+    <div class="section-header" style="margin-bottom:1rem;">
+      <h2 class="section-title">عملاؤنا</h2>
+    </div>
+    <div class="clients-strip" style="margin-top:2rem;">
+      <img src="../../assets/clients-logos.png" alt="عملاؤنا - وانغ كانغ، الخزف السعودي، RAK Ceramics، فرسان، سيراميك الرياض">
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-tag">تواصل معنا</div>
+  <h2>نحن هنا لـ<span style="background:linear-gradient(90deg,#E8A820,#C8860A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">مساعدتك</span></h2>
+  <p>تواصل معنا عبر أي من القنوات التالية وسنرد عليك في أقرب وقت</p>
+  <div class="contact-cards">
+    <a class="contact-card" href="tel:+966550142066">
+      <div class="ci">📞</div>
+      <div class="cl">اتصل بنا</div>
+      <div class="cv" style="direction:ltr;text-align:center;">+966 55 014 2066</div>
+      <div class="cv-sub" style="direction:ltr;text-align:center;">+966 55 066 6160</div>
+      <div class="cv-sub" style="direction:ltr;text-align:center;">+966 56 394 4445</div>
+    </a>
+    <div class="contact-card" style="cursor:default;">
+      <div class="ci">📍</div>
+      <div class="cl">الموقع</div>
+      <div class="cv">الرياض</div>
+      <div class="cv-sub">حي الرمال — شارع الأمير محمد بن سلمان</div>
+    </div>
+    <div class="contact-card" style="cursor:default;">
+      <div class="ci">🕐</div>
+      <div class="cl">أوقات العمل</div>
+      <div class="cv">السبت — الخميس</div>
+      <div class="cv-sub" style="direction:ltr;">7 AM — 12 PM &nbsp;·&nbsp; 4 PM — 9 PM</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span style="background:linear-gradient(90deg,#E8A820,#C8860A);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700;">العراب المميزة للتجارة</span>
+  &nbsp;© 2026 — جميع الحقوق محفوظة
+</footer>
+
+<script>
+// ── Catalog Data ──────────────────────────────────────────────
+const CATALOG = [
+  { label:'جدران', size:'30×60', accent:'#C8860A', products:[
+    {name:'كلاسيك ستون',tones:['#c8c0b0','#b8b0a0','#d8d0c0','#a8a098','#c0b8a8','#d0c8b8']},
+    {name:'بيج نابولي',tones:['#d4c4a0','#c4b490','#e4d4b0','#b4a480','#c8b898','#d8c8a8']},
+    {name:'غراي مودرن',tones:['#909090','#808080','#a0a0a0','#707070','#888888','#989898']},
+    {name:'أوشن بلو',tones:['#8090a0','#708090','#90a0b0','#607080','#788898','#8898a8']},
+    {name:'تيرا كوتا',tones:['#b87060','#a86050','#c88070','#986050','#a87060','#b88070']},
+    {name:'فوريست',tones:['#607850','#506840','#708860','#485830','#587048','#688058']},
+  ]},
+  { label:'جدران', size:'30×90', accent:'#1A6B8A', useImages:true, labelOverride:'جدران 30×90', products:[
+    {name:'CG390009H02 / CG390009D', img:'../../assets/products/jadran-3090-01.jpeg'},
+    {name:'CM390015H26 / CM390015L', img:'../../assets/products/jadran-3090-02.jpeg'},
+    {name:'CM390014H26 / CM390014L', img:'../../assets/products/jadran-3090-03.jpeg'},
+    {name:'CM390011H12 / CM390011L', img:'../../assets/products/jadran-3090-04.jpeg'},
+    {name:'CG390004H17 / CG390004L', img:'../../assets/products/jadran-3090-05.jpeg'},
+    {name:'CG390006H15 / CG390006L', img:'../../assets/products/jadran-3090-06.jpeg'},
+    {name:'CG390005H26 / CG390005L', img:'../../assets/products/jadran-3090-07.jpeg'},
+    {name:'CG390001L / CG390001H08', img:'../../assets/products/jadran-3090-08.jpeg'},
+    {name:'CM390012H31 / CM390012L', img:'../../assets/products/jadran-3090-09.jpeg'},
+    {name:'CM390013H11 / CM390013L', img:'../../assets/products/jadran-3090-10.jpeg'},
+    {name:'CG390003H32 / CG390003L', img:'../../assets/products/jadran-3090-11.jpeg'},
+    {name:'CG390002H32 / CG390002L', img:'../../assets/products/jadran-3090-12.jpeg'},
+  ]},
+  { label:'جدران', size:'40×80', accent:'#6B3FA0', products:[
+    {name:'بيرل وايت',tones:['#e8e6f0','#d8d6e0','#f0eef8','#c8c6d0','#dcdae4','#e4e2ec']},
+    {name:'لافندر ستون',tones:['#a898c0','#9888b0','#b8a8d0','#887890','#a090b8','#b0a0c8']},
+    {name:'موكا',tones:['#8a7060','#7a6050','#9a8070','#6a5040','#806858','#907870']},
+    {name:'سيلفر لاين',tones:['#b0b0b8','#a0a0a8','#c0c0c8','#909098','#a8a8b0','#b8b8c0']},
+    {name:'إيبوري',tones:['#dcd4c0','#ccc4b0','#ece4d0','#bcb4a0','#ccc8b8','#dcd0c0']},
+    {name:'فيرست كلاس',tones:['#c8a840','#b89830','#d8b850','#a88820','#c0a038','#d0b048']},
+  ]},
+  { label:'بورسلان', size:'60×60', accent:'#B54A2A', products:[
+    {name:'ماربل بريميوم',tones:['#f0ece4','#e0dcd4','#f8f4ec','#d0ccc4','#e8e4dc','#ece8e0']},
+    {name:'أونيكس بلاك',tones:['#282820','#181810','#383830','#080800','#202018','#303028']},
+    {name:'روز دست',tones:['#d0a898','#c09888','#e0b8a8','#b08878','#c8a090','#d8b0a0']},
+    {name:'تيرا مودرن',tones:['#c08060','#b07050','#d09070','#a06040','#b87858','#c88868']},
+    {name:'أرث تون',tones:['#b8a080','#a89070','#c8b090','#988060','#a89878','#b8a888']},
+    {name:'آيس بلو',tones:['#c0d0e0','#b0c0d0','#d0e0f0','#a0b0c0','#b8c8d8','#c8d8e8']},
+  ]},
+  { label:'بورسلان', size:'80×80', accent:'#1A7A4A', useImages:true, labelOverride:'بورسلان 80×80', products:[
+    {name:'P880223', img:'../../assets/products/porc-8080-01.jpeg'},
+    {name:'M880292-M660305', img:'../../assets/products/porc-8080-02.jpeg'},
+    {name:'P880208', img:'../../assets/products/porc-8080-03.jpeg'},
+    {name:'P880207', img:'../../assets/products/porc-8080-04.jpeg'},
+    {name:'P880209', img:'../../assets/products/porc-8080-05.jpeg'},
+    {name:'P880224', img:'../../assets/products/porc-8080-06.jpeg'},
+    {name:'P880222', img:'../../assets/products/porc-8080-07.jpeg'},
+    {name:'WP880310', img:'../../assets/products/porc-8080-08.jpeg'},
+    {name:'P880210', img:'../../assets/products/porc-8080-09.jpeg'},
+  ]},
+  { label:'بورسلان', size:'120×60', accent:'#8A1A5A', useImages:true, labelOverride:'بورسلان 60×120 — قص ليزر سماكة 9 ملي', products:[
+    {name:'بورسلان 1', img:'../../assets/products/porc-12060-01.jpeg'},
+    {name:'بورسلان 2', img:'../../assets/products/porc-12060-02.jpeg'},
+    {name:'بورسلان 3', img:'../../assets/products/porc-12060-03.jpeg'},
+    {name:'بورسلان 4', img:'../../assets/products/porc-12060-04.jpeg'},
+    {name:'بورسلان 5', img:'../../assets/products/porc-12060-05.jpeg'},
+    {name:'بورسلان 6', img:'../../assets/products/porc-12060-06.jpeg'},
+    {name:'بورسلان 7', img:'../../assets/products/porc-12060-07.jpeg'},
+    {name:'بورسلان 8', img:'../../assets/products/porc-12060-08.jpeg'},
+    {name:'بورسلان 9', img:'../../assets/products/porc-12060-09.jpeg'},
+    {name:'بورسلان 10', img:'../../assets/products/porc-12060-10.jpeg'},
+    {name:'بورسلان 11', img:'../../assets/products/porc-12060-11.jpeg'},
+    {name:'بورسلان 12', img:'../../assets/products/porc-12060-12.jpeg'},
+    {name:'بورسلان 13', img:'../../assets/products/porc-12060-13.jpeg'},
+    {name:'بورسلان 14', img:'../../assets/products/porc-12060-14.jpeg'},
+    {name:'بورسلان 15', img:'../../assets/products/porc-12060-15.jpeg'},
+    {name:'بورسلان 16', img:'../../assets/products/porc-12060-16.jpeg'},
+    {name:'بورسلان 17', img:'../../assets/products/porc-12060-17.jpeg'},
+    {name:'بورسلان 18', img:'../../assets/products/porc-12060-18.jpeg'},
+    {name:'بورسلان 19', img:'../../assets/products/porc-12060-19.jpeg'},
+  ]},
+  { label:'أحواش', size:'45×45', accent:'#3A7A1A', useImages: true, labelOverride:'أحواش 45×45 — 14 ملي', products:[
+    {name:'GB450403', img:'../../assets/products/ahwash-4545-01.jpeg'},
+    {name:'GT450310', img:'../../assets/products/ahwash-4545-02.jpeg'},
+    {name:'GT450312-PD14047', img:'../../assets/products/ahwash-4545-03.jpeg'},
+    {name:'G450073', img:'../../assets/products/ahwash-4545-04.jpeg'},
+    {name:'G450077', img:'../../assets/products/ahwash-4545-05.jpeg'},
+    {name:'G450072', img:'../../assets/products/ahwash-4545-06.jpeg'},
+    {name:'G450080', img:'../../assets/products/ahwash-4545-07.jpeg'},
+    {name:'G450074', img:'../../assets/products/ahwash-4545-08.jpeg'},
+    {name:'G450078', img:'../../assets/products/ahwash-4545-09.jpeg'},
+    {name:'G450143', img:'../../assets/products/ahwash-4545-10.jpeg'},
+    {name:'G450081', img:'../../assets/products/ahwash-4545-11.jpeg'},
+    {name:'G450098', img:'../../assets/products/ahwash-4545-12.jpeg'},
+    {name:'G450144', img:'../../assets/products/ahwash-4545-13.jpeg'},
+    {name:'GT450234-GT460035', img:'../../assets/products/ahwash-4545-14.jpeg'},
+    {name:'GT450183', img:'../../assets/products/ahwash-4545-15.jpeg'},
+    {name:'G450082-PD14029', img:'../../assets/products/ahwash-4545-16.jpeg'},
+    {name:'G450076', img:'../../assets/products/ahwash-4545-17.jpeg'},
+    {name:'GT450169', img:'../../assets/products/ahwash-4545-18.jpeg'},
+    {name:'GT450313', img:'../../assets/products/ahwash-4545-19.jpeg'},
+    {name:'GT450305', img:'../../assets/products/ahwash-4545-20.jpeg'},
+    {name:'GT450306', img:'../../assets/products/ahwash-4545-21.jpeg'},
+    {name:'GT450311', img:'../../assets/products/ahwash-4545-22.jpeg'},
+    {name:'GT450309', img:'../../assets/products/ahwash-4545-23.jpeg'},
+    {name:'GB450308', img:'../../assets/products/ahwash-4545-24.jpeg'},
+  ]},
+
+  { label:'أحواش', size:'30×60', accent:'#1A4A6B', useImages: true, labelOverride:'أحواش 30×60 مقصوص جاهز للتركيب ( سعودي ) 2 سم', products:[
+    {name:'GT360023', img:'../../assets/products/ahwash-3060-01.jpeg'},
+    {name:'GT360015', img:'../../assets/products/ahwash-3060-02.jpeg'},
+    {name:'GT360051', img:'../../assets/products/ahwash-3060-03.jpeg'},
+    {name:'GT360014', img:'../../assets/products/ahwash-3060-04.jpeg'},
+    {name:'GT360017', img:'../../assets/products/ahwash-3060-05.jpeg'},
+    {name:'GT360013', img:'../../assets/products/ahwash-3060-06.jpeg'},
+    {name:'GT360053', img:'../../assets/products/ahwash-3060-07.jpeg'},
+    {name:'GT360019', img:'../../assets/products/ahwash-3060-08.jpeg'},
+  ]},
+  { label:'واجهات', size:'30×75', accent:'#8A4A1A', useImages: true, labelOverride:'واجهات 30×75 مقصوص جاهز للتركيب ( سعودي ) 2 سم', products:[
+    {name:'واجهة 1', img:'../../assets/products/wajhat-01.jpeg'},
+    {name:'واجهة 2', img:'../../assets/products/wajhat-02.jpeg'},
+    {name:'واجهة 3', img:'../../assets/products/wajhat-03.jpeg'},
+    {name:'واجهة 4', img:'../../assets/products/wajhat-04.jpeg'},
+    {name:'واجهة 5', img:'../../assets/products/wajhat-05.jpeg'},
+    {name:'واجهة 6', img:'../../assets/products/wajhat-06.jpeg'},
+    {name:'واجهة 7', img:'../../assets/products/wajhat-07.jpeg'},
+    {name:'واجهة 8', img:'../../assets/products/wajhat-08.jpeg'},
+    {name:'واجهة 9', img:'../../assets/products/wajhat-09.jpeg'},
+  ]},
+];
+
+// ── Build Tabs & Panels ────────────────────────────────────────
+const tabsEl = document.getElementById('tabsRow');
+const panelsEl = document.getElementById('panelsContainer');
+
+CATALOG.forEach((cat, i) => {
+  // Tab button
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+  btn.style.setProperty('--accent', cat.accent);
+  btn.innerHTML = `${cat.label}<span>${cat.size}</span>`;
+  btn.onclick = () => showSection(i);
+  tabsEl.appendChild(btn);
+
+  // Panel
+  const panel = document.createElement('div');
+  panel.className = 'section-panel' + (i === 0 ? ' active' : '');
+  panel.id = 'panel-' + i;
+
+  const header = document.createElement('div');
+  header.className = 'panel-header';
+  header.style.background = `linear-gradient(135deg,${cat.accent}22,${cat.accent}08)`;
+  header.innerHTML = `
+    <div class="panel-cat">${cat.label}</div>
+    <div class="panel-size">${cat.size}</div>
+  `;
+  panel.appendChild(header);
+
+  const grid = document.createElement('div');
+  grid.className = 'product-grid';
+
+  // Build lightbox items for this panel
+  const panelLbItems = cat.products.map(prod => {
+    const labelText = cat.labelOverride
+      ? cat.labelOverride
+      : cat.useImages
+        ? `واجهات 30×75 مقصوص جاهز للتركيب ( سعودي ) 2 سم`
+        : cat.size + ' سم';
+
+    return {
+      img: cat.useImages ? prod.img : null,
+      tones: prod.tones || null,
+      name: prod.name,
+      cat: cat.label + ' — ' + cat.size,
+      label: labelText
+    };
+  });
+
+  cat.products.forEach((prod, j) => {
+    const card = document.createElement('div');
+    card.className = 'product-card';
+    card.style.animationDelay = (j * 0.08) + 's';
+    card.style.cursor = 'pointer';
+
+    let imgHtml;
+    if (cat.useImages && prod.img) {
+      imgHtml = `<img src="${prod.img}" alt="${prod.name}" style="width:100%;height:100%;object-fit:contain;transition:transform 0.4s;background:#0A0A0A;">`;
+    } else {
+      const tileColors = prod.tones;
+      const tiles = Array.from({length:24}).map((_,k) => {
+        const c = tileColors[k % tileColors.length];
+        const slight = k % 5 === 0 ? 'filter:brightness(1.15)' : k % 7 === 0 ? 'filter:brightness(0.85)' : '';
+        return `<div style="background:${c};${slight}"></div>`;
+      }).join('');
+      imgHtml = `<div class="tile-mosaic">${tiles}</div>`;
+    }
+
+    const labelText = cat.labelOverride
+      ? cat.labelOverride
+      : cat.useImages
+        ? `واجهات 30×75 مقصوص جاهز للتركيب ( سعودي ) 2 سم`
+        : cat.size + ' سم';
+
+    card.innerHTML = `
+      <div class="card-img" style="position:relative;">
+        ${imgHtml}
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;background:rgba(0,0,0,0.25);" class="card-overlay">
+          <div style="background:rgba(200,134,10,0.85);border-radius:50%;width:44px;height:44px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;">🔍</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="card-cat">${cat.label}</div>
+        <div class="card-name">${prod.name}</div>
+        <div class="card-size">${labelText}</div>
+      </div>
+    `;
+
+    // Hover effects
+    card.addEventListener('mouseenter', () => {
+      const overlay = card.querySelector('.card-overlay');
+      if (overlay) overlay.style.opacity = '1';
+      if (cat.useImages) {
+        const img = card.querySelector('img');
+        if (img) img.style.transform = 'scale(1.05)';
+      }
+    });
+    card.addEventListener('mouseleave', () => {
+      const overlay = card.querySelector('.card-overlay');
+      if (overlay) overlay.style.opacity = '0';
+      if (cat.useImages) {
+        const img = card.querySelector('img');
+        if (img) img.style.transform = 'scale(1)';
+      }
+    });
+
+    // Click to open lightbox
+    card.addEventListener('click', () => openLightbox(panelLbItems, j));
+
+    grid.appendChild(card);
+  });
+
+  panel.appendChild(grid);
+  panelsEl.appendChild(panel);
+});
+
+function showSection(idx) {
+  document.querySelectorAll('.tab-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+  });
+  document.querySelectorAll('.section-panel').forEach((p, i) => {
+    p.classList.toggle('active', i === idx);
+  });
+}
+
+// ── Lightbox ──────────────────────────────────────────────────
+const lightbox = document.createElement('div');
+lightbox.id = 'lightbox';
+lightbox.innerHTML = `
+  <div id="lb-backdrop"></div>
+  <div id="lb-box">
+    <button id="lb-close">✕</button>
+    <div id="lb-img-wrap"></div>
+    <div id="lb-info">
+      <div id="lb-cat"></div>
+      <div id="lb-name"></div>
+      <div id="lb-label"></div>
+    </div>
+    <div id="lb-nav">
+      <button id="lb-prev">&#8250;</button>
+      <button id="lb-next">&#8249;</button>
+    </div>
+  </div>
+`;
+document.body.appendChild(lightbox);
+
+const lbStyle = document.createElement('style');
+lbStyle.textContent = `
+  #lightbox {
+    display:none; position:fixed; inset:0; z-index:1000;
+    align-items:center; justify-content:center;
+  }
+  #lightbox.open { display:flex; }
+  #lb-backdrop {
+    position:absolute; inset:0;
+    background:rgba(0,0,0,0.92);
+    backdrop-filter:blur(8px);
+    cursor:pointer;
+  }
+  #lb-box {
+    position:relative; z-index:1001;
+    background:#111; border-radius:20px;
+    border:1px solid rgba(200,134,10,0.3);
+    box-shadow:0 24px 80px rgba(0,0,0,0.8);
+    max-width:90vw; max-height:90vh;
+    display:flex; flex-direction:column;
+    overflow:hidden; animation:lbIn 0.25s ease both;
+    width:min(700px, 90vw);
+  }
+  @keyframes lbIn {
+    from { opacity:0; transform:scale(0.92) translateY(20px); }
+    to   { opacity:1; transform:scale(1)    translateY(0); }
+  }
+  #lb-close {
+    position:absolute; top:12px; left:14px; z-index:10;
+    background:rgba(200,134,10,0.15); border:1px solid rgba(200,134,10,0.3);
+    color:#E8A820; width:34px; height:34px; border-radius:50%;
+    font-size:1rem; cursor:pointer; transition:all 0.2s;
+    display:flex; align-items:center; justify-content:center;
+  }
+  #lb-close:hover { background:rgba(200,134,10,0.35); }
+  #lb-img-wrap {
+    width:100%; aspect-ratio:4/3; overflow:hidden;
+    background:#0A0A0A; flex-shrink:0;
+    display:flex; align-items:center; justify-content:center;
+  }
+  #lb-img-wrap img {
+    max-width:100%; max-height:100%; width:auto; height:auto; object-fit:contain;
+    transition:opacity 0.2s;
+  }
+  #lb-img-wrap .lb-mosaic {
+    display:grid; grid-template-columns:repeat(8,1fr);
+    grid-template-rows:repeat(5,1fr); gap:4px;
+    width:90%; height:85%;
+  }
+  #lb-img-wrap .lb-mosaic div { border-radius:3px; }
+  #lb-info {
+    padding:1.2rem 1.5rem 0.8rem;
+    border-top:1px solid rgba(200,134,10,0.15);
+    display:flex; flex-direction:column; gap:4px;
+  }
+  #lb-cat {
+    font-size:0.72rem; font-weight:700; letter-spacing:2px;
+    color:rgba(240,237,232,0.4); text-transform:uppercase;
+  }
+  #lb-name {
+    font-family:'Tajawal',sans-serif; font-size:1.3rem; font-weight:900;
+    color:#F0EDE8;
+  }
+  #lb-label {
+    font-size:0.8rem; font-weight:700; color:#E8A820; line-height:1.5;
+  }
+  #lb-nav {
+    display:flex; justify-content:space-between;
+    padding:0.6rem 1rem 1rem; gap:8px;
+  }
+  #lb-prev, #lb-next {
+    background:rgba(200,134,10,0.1); border:1px solid rgba(200,134,10,0.25);
+    color:#E8A820; border-radius:50px; padding:0.5rem 1.4rem;
+    font-size:1.4rem; cursor:pointer; transition:all 0.2s; flex:1;
+    font-family:'Cairo',sans-serif;
+  }
+  #lb-prev:hover, #lb-next:hover {
+    background:rgba(200,134,10,0.25); border-color:#C8860A;
+  }
+`;
+document.head.appendChild(lbStyle);
+
+// Lightbox state
+let lbItems = [];
+let lbIdx = 0;
+
+function openLightbox(items, idx) {
+  lbItems = items;
+  lbIdx = idx;
+  renderLightbox();
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderLightbox() {
+  const item = lbItems[lbIdx];
+  const wrap = document.getElementById('lb-img-wrap');
+  wrap.innerHTML = '';
+
+  if (item.img) {
+    const img = document.createElement('img');
+    img.src = item.img;
+    img.alt = item.name;
+    wrap.appendChild(img);
+  } else {
+    // Color mosaic enlarged
+    const mosaic = document.createElement('div');
+    mosaic.className = 'lb-mosaic';
+    Array.from({length:40}).forEach((_, k) => {
+      const div = document.createElement('div');
+      const c = item.tones[k % item.tones.length];
+      div.style.background = c;
+      if (k % 5 === 0) div.style.filter = 'brightness(1.15)';
+      else if (k % 7 === 0) div.style.filter = 'brightness(0.85)';
+      mosaic.appendChild(div);
+    });
+    wrap.appendChild(mosaic);
+  }
+
+  document.getElementById('lb-cat').textContent = item.cat;
+  document.getElementById('lb-name').textContent = item.name;
+  document.getElementById('lb-label').textContent = item.label;
+
+  // Nav visibility
+  document.getElementById('lb-prev').style.opacity = lbIdx < lbItems.length - 1 ? '1' : '0.3';
+  document.getElementById('lb-next').style.opacity = lbIdx > 0 ? '1' : '0.3';
+}
+
+document.getElementById('lb-backdrop').addEventListener('click', closeLightbox);
+document.getElementById('lb-close').addEventListener('click', closeLightbox);
+document.getElementById('lb-prev').addEventListener('click', () => {
+  if (lbIdx < lbItems.length - 1) { lbIdx++; renderLightbox(); }
+});
+document.getElementById('lb-next').addEventListener('click', () => {
+  if (lbIdx > 0) { lbIdx--; renderLightbox(); }
+});
+document.addEventListener('keydown', e => {
+  if (!lightbox.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLightbox();
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') { if (lbIdx < lbItems.length-1){ lbIdx++; renderLightbox(); } }
+  if (e.key === 'ArrowRight' || e.key === 'ArrowUp') { if (lbIdx > 0){ lbIdx--; renderLightbox(); } }
+});
+</script>
+
+<script>
+// Auto-print after fonts and content are ready
+window.addEventListener('load', async () => {
+  // Wait for fonts
+  if (document.fonts && document.fonts.ready) {
+    await document.fonts.ready;
+  }
+  // Wait for all images to load
+  const imgs = Array.from(document.images);
+  await Promise.all(imgs.map(img => {
+    if (img.complete) return Promise.resolve();
+    return new Promise(res => {
+      img.addEventListener('load', res);
+      img.addEventListener('error', res);
+    });
+  }));
+  // Extra safety delay
+  setTimeout(() => window.print(), 600);
+});
+</script>
+</body>
+</html>
